@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "Simuverse suburb",
-    "version": 1,
-    "updated": "2026-12-21",
+    "version": 2,
+    "updated": "2026-12-23",
     "source": "16-node / 33-street skeleton (suburb-graph.json)",
     "note": "Fictional suburb, placeholder street names and addresses, until Bogdan confirms otherwise. Step 1 of the dashboard architecture of 2026-12-21."
   },
@@ -491,8 +491,8 @@
       "node": "clinic",
       "kind": "place",
       "label": "Clinic",
-      "role": "Clinic \u2014 proposed must-stay-open place (to be confirmed by Bogdan)",
-      "address": "1 Clinic Street, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "role": "Clinic — proposed must-stay-open place (to be confirmed by Bogdan)",
+      "address": "1 Clinic Street, Simuverse Suburb (fictional address — placeholder)",
       "capacity": "To be confirmed",
       "opening_hours": "To be confirmed",
       "services": [
@@ -506,8 +506,8 @@
       "node": "council",
       "kind": "anchor",
       "label": "City Council",
-      "role": "City council \u2014 meetings, initiatives for citizens, suburb decisions",
-      "address": "1 Council Avenue, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "role": "City council — meetings, initiatives for citizens, suburb decisions",
+      "address": "1 Council Avenue, Simuverse Suburb (fictional address — placeholder)",
       "capacity": "To be confirmed",
       "opening_hours": "To be confirmed",
       "services": [
@@ -522,13 +522,13 @@
       "node": "motel",
       "kind": "anchor",
       "label": "Endeavor 101",
-      "role": "Motel \u2014 the anchor of the suburb graph and Bogdan's motel in the simuverse",
-      "address": "1 Motel Lane, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "role": "Motel — the anchor of the suburb graph and Bogdan's motel in the simuverse",
+      "address": "1 Motel Lane, Simuverse Suburb (fictional address — placeholder)",
       "capacity": "15 rooms (CONFIRMED)",
-      "opening_hours": "Reception 08:00\u201322:00; spa / kitchen / bar closed 22:00\u201308:00",
+      "opening_hours": "Reception 08:00–22:00; spa / kitchen / bar closed 22:00–08:00",
       "services": [
         "Rooms (15)",
-        "Breakfast 08:00\u201309:00",
+        "Breakfast 08:00–09:00",
         "Room service and spa on express request",
         "Filming location"
       ],
@@ -539,8 +539,8 @@
       "node": "school",
       "kind": "place",
       "label": "School",
-      "role": "School \u2014 proposed must-stay-open place (to be confirmed by Bogdan)",
-      "address": "1 School Street, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "role": "School — proposed must-stay-open place (to be confirmed by Bogdan)",
+      "address": "1 School Street, Simuverse Suburb (fictional address — placeholder)",
       "capacity": "To be confirmed",
       "opening_hours": "To be confirmed",
       "services": [
@@ -554,8 +554,8 @@
       "node": "sheriff",
       "kind": "anchor",
       "label": "Sheriff Station",
-      "role": "Sheriff station \u2014 safety and order in the suburb",
-      "address": "1 Sheriff Road, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "role": "Sheriff station — safety and order in the suburb",
+      "address": "1 Sheriff Road, Simuverse Suburb (fictional address — placeholder)",
       "capacity": "To be confirmed",
       "opening_hours": "To be confirmed",
       "services": [
@@ -570,8 +570,8 @@
       "node": "shops",
       "kind": "place",
       "label": "Shops",
-      "role": "Shops \u2014 local commerce; must-stay-open status to be confirmed by Bogdan",
-      "address": "1 Market Street, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "role": "Shops — local commerce; must-stay-open status to be confirmed by Bogdan",
+      "address": "1 Market Street, Simuverse Suburb (fictional address — placeholder)",
       "capacity": "To be confirmed",
       "opening_hours": "To be confirmed",
       "services": [
@@ -585,8 +585,8 @@
       "node": "square",
       "kind": "place",
       "label": "Central Square",
-      "role": "Central Square \u2014 public meeting place at the heart of the suburb",
-      "address": "Central Square, Simuverse Suburb (fictional \u2014 placeholder)",
+      "role": "Central Square — public meeting place at the heart of the suburb",
+      "address": "Central Square, Simuverse Suburb (fictional — placeholder)",
       "capacity": "To be confirmed",
       "opening_hours": "Open, public space",
       "services": [
@@ -600,8 +600,8 @@
       "node": "studio",
       "kind": "anchor",
       "label": "TV Studio",
-      "role": "TV studio / news channel \u2014 broadcasts council decisions and suburb news",
-      "address": "1 Studio Road, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "role": "TV studio / news channel — broadcasts council decisions and suburb news",
+      "address": "1 Studio Road, Simuverse Suburb (fictional address — placeholder)",
       "capacity": "To be confirmed",
       "opening_hours": "To be confirmed",
       "services": [
@@ -882,7 +882,7 @@
   "council_board": [
     {
       "date": "2026-12-21",
-      "notice": "Checklist go-through \u2014 10 items, one at a time"
+      "notice": "Checklist go-through — 10 items, one at a time"
     },
     {
       "date": "2026-12-22",
@@ -896,7 +896,7 @@
   "detour_rule": {
     "max_minutes": 5,
     "max_pct": 30,
-    "status": "PROPOSED \u2014 Melanie's proposal, not confirmed"
+    "status": "PROPOSED — Melanie's proposal, not confirmed"
   },
   "tags": {
     "population.total": "DEFAULT",
@@ -910,8 +910,28 @@
     "economy.rate_other_guest_cu": "CONFIRMED",
     "economy.projection_30d_net_cu": "CONFIRMED (projection, simulator v0.1)",
     "traffic_lights": "PROPOSED",
-    "cameras": "PROPOSED \u2014 positions to confirm",
+    "cameras": "PROPOSED — positions to confirm",
     "detour_rule": "PROPOSED",
-    "buildings": "PROPOSED except motel rooms/rates"
+    "buildings": "PROPOSED except motel rooms/rates",
+    "traffic_model.street_capacity_trips_per_hour": "ESTIMATE"
+  },
+  "traffic_model": {
+    "model": "traffic v0 (deterministic, uncalibrated)",
+    "street_capacity_trips_per_hour": 8,
+    "congestion_factor": 0.5,
+    "congestion_formula": "1 + 0.5 * (hourly trips on street / street_capacity_trips_per_hour)",
+    "status": "ESTIMATE — lowered from 40 on 2026-12-23 by Bogdan's decision so the morning peak bites at realistic counts; still uncalibrated against real camera counts",
+    "history": [
+      {
+        "date": "2026-12-21",
+        "street_capacity_trips_per_hour": 40,
+        "note": "initial assumption, ESTIMATE"
+      },
+      {
+        "date": "2026-12-23",
+        "street_capacity_trips_per_hour": 8,
+        "note": "recalibrated: e20 Market Street load 5.5 trips/h at 120 vehicles = 69% of 8; 9.2 trips/h at 200 vehicles = 115% of 8; capacity reached at ~175 vehicles"
+      }
+    ]
   }
 }

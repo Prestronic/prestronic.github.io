@@ -12,8 +12,16 @@
     19:0.05,20:0.04,21:0.03,22:0.005,23:0.004};
 
   // Street capacity used by the congestion multiplier (trips/hour).
+  // Fallback only: the value in suburb.json (traffic_model) wins when present.
   // ESTIMATE — model assumption, not a measured value.
   var STREET_CAPACITY_TRIPS_PER_HOUR = 40;
+
+  // Effective capacity: suburb.json traffic_model, else the fallback above.
+  function streetCapacity(data) {
+    var tm = (data && data.traffic_model) || {};
+    var c = tm.street_capacity_trips_per_hour;
+    return (typeof c === "number" && c > 0) ? c : STREET_CAPACITY_TRIPS_PER_HOUR;
+  }
 
   function nodeMap(data) {
     var m = {};
@@ -101,7 +109,9 @@
 
   // Average trip time (minutes) across all routes for a given hour.
   // Congestion multiplier per street: 1 + 0.5 * (load / capacity). ESTIMATE model.
+  // Capacity comes from suburb.json (traffic_model); 8 trips/h since 2026-12-23.
   function avgTripMinutes(data, base, hour) {
+    var cap = streetCapacity(data);
     var load = streetLoad(data, base, hour);
     var totTrips = 0, totMin = 0;
     data.vehicles.routes.forEach(function (r) {
@@ -112,7 +122,7 @@
       var infl = 1;
       if (info.streets.length) {
         var s = 0;
-        info.streets.forEach(function (sid) { s += 1 + 0.5 * ((load[sid] || 0) / STREET_CAPACITY_TRIPS_PER_HOUR); });
+        info.streets.forEach(function (sid) { s += 1 + 0.5 * ((load[sid] || 0) / cap); });
         infl = s / info.streets.length;
       }
       totTrips += trips; totMin += trips * info.minutes * infl;
@@ -156,6 +166,7 @@
   var api = {
     HOURLY_SHARE: HOURLY_SHARE,
     STREET_CAPACITY_TRIPS_PER_HOUR: STREET_CAPACITY_TRIPS_PER_HOUR,
+    streetCapacity: streetCapacity,
     nodeMap: nodeMap, streetMap: streetMap,
     shortestLeg: shortestLeg, routeMinutes: routeMinutes, routeBase: routeBase,
     streetLoad: streetLoad, avgTripMinutes: avgTripMinutes,

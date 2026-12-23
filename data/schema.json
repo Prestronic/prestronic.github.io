@@ -1,0 +1,403 @@
+{
+  "$id": "https://prestronic.github.io/data/schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Validates data/suburb.json (step 1 of the dashboard architecture, 2026-12-21). Cross-references (street endpoints exist, camera sits on a street, route steps are connected) are checked by the build script, not by this schema alone.",
+  "properties": {
+    "buildings": {
+      "items": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PROPOSED",
+              "CONFIRMED"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "node",
+          "kind",
+          "label",
+          "status"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "buses": {
+      "items": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "interval_min": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "stops": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "stops",
+          "interval_min"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "cameras": {
+      "items": {
+        "properties": {
+          "h": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "on": {
+            "type": "boolean"
+          },
+          "street": {
+            "type": "string"
+          },
+          "w": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "x": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "y": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "street",
+          "x",
+          "y",
+          "w",
+          "h",
+          "on"
+        ],
+        "type": "object"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "type": "array"
+    },
+    "council_board": {
+      "type": "array"
+    },
+    "economy": {
+      "type": "object"
+    },
+    "meta": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "updated": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "updated"
+      ],
+      "type": "object"
+    },
+    "metro": {
+      "items": {
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "interval_min": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "stations": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "stations",
+          "interval_min"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "nodes": {
+      "items": {
+        "properties": {
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "anchor",
+              "place",
+              "homes",
+              "junction"
+            ],
+            "type": "string"
+          },
+          "x": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          },
+          "y": {
+            "maximum": 100,
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "x",
+          "y",
+          "label"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "population": {
+      "properties": {
+        "peak_hours": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "total": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "peak_hours"
+      ],
+      "type": "object"
+    },
+    "streets": {
+      "items": {
+        "properties": {
+          "closed": {
+            "type": "boolean"
+          },
+          "from": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "lanes": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "minutes": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "speed_kmh": {
+            "minimum": 0,
+            "type": "number"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "from",
+          "to",
+          "minutes",
+          "lanes",
+          "speed_kmh",
+          "closed"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "tags": {
+      "type": "object"
+    },
+    "traffic_lights": {
+      "items": {
+        "properties": {
+          "cycle_s": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "green_s": {
+            "minimum": 1,
+            "type": "number"
+          },
+          "id": {
+            "type": "string"
+          },
+          "node": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "node",
+          "cycle_s",
+          "green_s"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "tv_schedule": {
+      "type": "array"
+    },
+    "vehicles": {
+      "properties": {
+        "private_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "routes": {
+          "items": {
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "path": {
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "type": "array"
+              },
+              "trips_per_day": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "path",
+              "trips_per_day"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "private_count",
+        "routes"
+      ],
+      "type": "object"
+    },
+    "traffic_model": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "street_capacity_trips_per_hour": {
+          "type": "number",
+          "minimum": 1
+        },
+        "congestion_factor": {
+          "type": "number",
+          "minimum": 0
+        },
+        "congestion_formula": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "history": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "street_capacity_trips_per_hour"
+      ]
+    }
+  },
+  "required": [
+    "meta",
+    "nodes",
+    "streets",
+    "buildings",
+    "traffic_lights",
+    "cameras",
+    "vehicles",
+    "metro",
+    "buses",
+    "population",
+    "economy",
+    "tv_schedule",
+    "council_board",
+    "tags"
+  ],
+  "title": "Suburb — single source of truth",
+  "type": "object"
+}
