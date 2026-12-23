@@ -1,0 +1,917 @@
+{
+  "meta": {
+    "name": "Simuverse suburb",
+    "version": 1,
+    "updated": "2026-12-21",
+    "source": "16-node / 33-street skeleton (suburb-graph.json)",
+    "note": "Fictional suburb, placeholder street names and addresses, until Bogdan confirms otherwise. Step 1 of the dashboard architecture of 2026-12-21."
+  },
+  "nodes": [
+    {
+      "id": "motel",
+      "type": "anchor",
+      "x": 8,
+      "y": 50,
+      "label": "Endeavor 101"
+    },
+    {
+      "id": "council",
+      "type": "anchor",
+      "x": 92,
+      "y": 50,
+      "label": "City Council"
+    },
+    {
+      "id": "studio",
+      "type": "anchor",
+      "x": 50,
+      "y": 8,
+      "label": "TV Studio"
+    },
+    {
+      "id": "sheriff",
+      "type": "anchor",
+      "x": 50,
+      "y": 92,
+      "label": "Sheriff Station"
+    },
+    {
+      "id": "square",
+      "type": "place",
+      "x": 50,
+      "y": 50,
+      "label": "Central Square"
+    },
+    {
+      "id": "homes-nw",
+      "type": "homes",
+      "x": 28,
+      "y": 28,
+      "label": "Homes NW"
+    },
+    {
+      "id": "homes-ne",
+      "type": "homes",
+      "x": 72,
+      "y": 28,
+      "label": "Homes NE"
+    },
+    {
+      "id": "homes-sw",
+      "type": "homes",
+      "x": 28,
+      "y": 72,
+      "label": "Homes SW"
+    },
+    {
+      "id": "homes-se",
+      "type": "homes",
+      "x": 72,
+      "y": 72,
+      "label": "Homes SE"
+    },
+    {
+      "id": "shops",
+      "type": "place",
+      "x": 50,
+      "y": 32,
+      "label": "Shops"
+    },
+    {
+      "id": "school",
+      "type": "place",
+      "x": 28,
+      "y": 50,
+      "label": "School"
+    },
+    {
+      "id": "clinic",
+      "type": "place",
+      "x": 72,
+      "y": 50,
+      "label": "Clinic"
+    },
+    {
+      "id": "nw",
+      "type": "junction",
+      "x": 28,
+      "y": 8,
+      "label": "NW Corner"
+    },
+    {
+      "id": "ne",
+      "type": "junction",
+      "x": 72,
+      "y": 8,
+      "label": "NE Corner"
+    },
+    {
+      "id": "sw",
+      "type": "junction",
+      "x": 28,
+      "y": 92,
+      "label": "SW Corner"
+    },
+    {
+      "id": "se",
+      "type": "junction",
+      "x": 72,
+      "y": 92,
+      "label": "SE Corner"
+    }
+  ],
+  "streets": [
+    {
+      "id": "e01",
+      "name": "Motel Lane",
+      "from": "motel",
+      "to": "school",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e02",
+      "name": "School Street",
+      "from": "school",
+      "to": "homes-nw",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e03",
+      "name": "School Street",
+      "from": "school",
+      "to": "homes-sw",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e04",
+      "name": "Orchard Road",
+      "from": "motel",
+      "to": "homes-nw",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e05",
+      "name": "Orchard Road",
+      "from": "motel",
+      "to": "homes-sw",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e06",
+      "name": "North Lane",
+      "from": "homes-nw",
+      "to": "nw",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e07",
+      "name": "Market Street",
+      "from": "homes-nw",
+      "to": "shops",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e08",
+      "name": "Council Avenue",
+      "from": "homes-nw",
+      "to": "square",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e09",
+      "name": "Studio Road",
+      "from": "nw",
+      "to": "studio",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e10",
+      "name": "North Ring",
+      "from": "nw",
+      "to": "ne",
+      "minutes": 6,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e11",
+      "name": "Studio Road",
+      "from": "studio",
+      "to": "ne",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e12",
+      "name": "Broadcast Way",
+      "from": "studio",
+      "to": "shops",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e13",
+      "name": "Market Street",
+      "from": "shops",
+      "to": "homes-ne",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e14",
+      "name": "North Lane",
+      "from": "homes-ne",
+      "to": "ne",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e15",
+      "name": "Clinic Street",
+      "from": "homes-ne",
+      "to": "clinic",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e16",
+      "name": "Council Avenue",
+      "from": "homes-ne",
+      "to": "square",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e17",
+      "name": "Council Avenue",
+      "from": "clinic",
+      "to": "council",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e18",
+      "name": "Council Avenue",
+      "from": "square",
+      "to": "clinic",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e19",
+      "name": "Council Avenue",
+      "from": "square",
+      "to": "school",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e20",
+      "name": "Market Street",
+      "from": "square",
+      "to": "shops",
+      "minutes": 2,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e21",
+      "name": "Council Avenue",
+      "from": "square",
+      "to": "council",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e22",
+      "name": "South Lane",
+      "from": "homes-sw",
+      "to": "sw",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e23",
+      "name": "Council Avenue",
+      "from": "homes-sw",
+      "to": "square",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e24",
+      "name": "South Lane",
+      "from": "homes-se",
+      "to": "se",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e25",
+      "name": "Council Avenue",
+      "from": "homes-se",
+      "to": "square",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e26",
+      "name": "Clinic Street",
+      "from": "homes-se",
+      "to": "clinic",
+      "minutes": 3,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e27",
+      "name": "Sheriff Road",
+      "from": "sw",
+      "to": "sheriff",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e28",
+      "name": "South Ring",
+      "from": "sw",
+      "to": "se",
+      "minutes": 6,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e29",
+      "name": "Sheriff Road",
+      "from": "sheriff",
+      "to": "se",
+      "minutes": 4,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e30",
+      "name": "Sheriff Road",
+      "from": "sheriff",
+      "to": "homes-sw",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e31",
+      "name": "Sheriff Road",
+      "from": "sheriff",
+      "to": "homes-se",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e32",
+      "name": "East Lane",
+      "from": "council",
+      "to": "ne",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    },
+    {
+      "id": "e33",
+      "name": "East Lane",
+      "from": "council",
+      "to": "se",
+      "minutes": 5,
+      "lanes": 2,
+      "speed_kmh": 50,
+      "two_way": true,
+      "closed": false
+    }
+  ],
+  "buildings": [
+    {
+      "id": "clinic",
+      "node": "clinic",
+      "kind": "place",
+      "label": "Clinic",
+      "role": "Clinic \u2014 proposed must-stay-open place (to be confirmed by Bogdan)",
+      "address": "1 Clinic Street, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "capacity": "To be confirmed",
+      "opening_hours": "To be confirmed",
+      "services": [
+        "Medical care",
+        "Emergency access (must stay reachable)"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "council",
+      "node": "council",
+      "kind": "anchor",
+      "label": "City Council",
+      "role": "City council \u2014 meetings, initiatives for citizens, suburb decisions",
+      "address": "1 Council Avenue, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "capacity": "To be confirmed",
+      "opening_hours": "To be confirmed",
+      "services": [
+        "Council meetings",
+        "Citizen initiatives",
+        "Suburb decisions (semaphores, bus routes, police deputies)"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "motel",
+      "node": "motel",
+      "kind": "anchor",
+      "label": "Endeavor 101",
+      "role": "Motel \u2014 the anchor of the suburb graph and Bogdan's motel in the simuverse",
+      "address": "1 Motel Lane, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "capacity": "15 rooms (CONFIRMED)",
+      "opening_hours": "Reception 08:00\u201322:00; spa / kitchen / bar closed 22:00\u201308:00",
+      "services": [
+        "Rooms (15)",
+        "Breakfast 08:00\u201309:00",
+        "Room service and spa on express request",
+        "Filming location"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "school",
+      "node": "school",
+      "kind": "place",
+      "label": "School",
+      "role": "School \u2014 proposed must-stay-open place (to be confirmed by Bogdan)",
+      "address": "1 School Street, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "capacity": "To be confirmed",
+      "opening_hours": "To be confirmed",
+      "services": [
+        "Classes",
+        "School run traffic (morning / afternoon peaks)"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sheriff",
+      "node": "sheriff",
+      "kind": "anchor",
+      "label": "Sheriff Station",
+      "role": "Sheriff station \u2014 safety and order in the suburb",
+      "address": "1 Sheriff Road, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "capacity": "To be confirmed",
+      "opening_hours": "To be confirmed",
+      "services": [
+        "Patrols",
+        "Incident response",
+        "Deputy staffing (number of deputies is a periodic council decision)"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "shops",
+      "node": "shops",
+      "kind": "place",
+      "label": "Shops",
+      "role": "Shops \u2014 local commerce; must-stay-open status to be confirmed by Bogdan",
+      "address": "1 Market Street, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "capacity": "To be confirmed",
+      "opening_hours": "To be confirmed",
+      "services": [
+        "Daily shopping",
+        "Deliveries"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "square",
+      "node": "square",
+      "kind": "place",
+      "label": "Central Square",
+      "role": "Central Square \u2014 public meeting place at the heart of the suburb",
+      "address": "Central Square, Simuverse Suburb (fictional \u2014 placeholder)",
+      "capacity": "To be confirmed",
+      "opening_hours": "Open, public space",
+      "services": [
+        "Public gatherings",
+        "Pedestrian access"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "studio",
+      "node": "studio",
+      "kind": "anchor",
+      "label": "TV Studio",
+      "role": "TV studio / news channel \u2014 broadcasts council decisions and suburb news",
+      "address": "1 Studio Road, Simuverse Suburb (fictional address \u2014 placeholder)",
+      "capacity": "To be confirmed",
+      "opening_hours": "To be confirmed",
+      "services": [
+        "News broadcasts",
+        "Decision announcements",
+        "Media production"
+      ],
+      "status": "PROPOSED"
+    }
+  ],
+  "traffic_lights": [
+    {
+      "id": "tl01",
+      "node": "square",
+      "cycle_s": 60,
+      "green_s": 30
+    },
+    {
+      "id": "tl02",
+      "node": "council",
+      "cycle_s": 60,
+      "green_s": 30
+    },
+    {
+      "id": "tl03",
+      "node": "clinic",
+      "cycle_s": 60,
+      "green_s": 30
+    },
+    {
+      "id": "tl04",
+      "node": "school",
+      "cycle_s": 60,
+      "green_s": 30
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam1",
+      "street": "e08",
+      "x": 39.0,
+      "y": 39.0,
+      "w": 10,
+      "h": 6,
+      "on": true
+    },
+    {
+      "id": "cam2",
+      "street": "e16",
+      "x": 61.0,
+      "y": 39.0,
+      "w": 10,
+      "h": 6,
+      "on": true
+    },
+    {
+      "id": "cam3",
+      "street": "e20",
+      "x": 50.0,
+      "y": 41.0,
+      "w": 10,
+      "h": 6,
+      "on": true
+    },
+    {
+      "id": "cam4",
+      "street": "e21",
+      "x": 71.0,
+      "y": 50.0,
+      "w": 10,
+      "h": 6,
+      "on": true
+    },
+    {
+      "id": "cam5",
+      "street": "e12",
+      "x": 50.0,
+      "y": 20.0,
+      "w": 10,
+      "h": 6,
+      "on": true
+    },
+    {
+      "id": "cam6",
+      "street": "e27",
+      "x": 39.0,
+      "y": 92.0,
+      "w": 10,
+      "h": 6,
+      "on": true
+    }
+  ],
+  "vehicles": {
+    "private_count": 120,
+    "routes": [
+      {
+        "id": "r1",
+        "path": [
+          "motel",
+          "school",
+          "square",
+          "shops"
+        ],
+        "trips_per_day": 40
+      },
+      {
+        "id": "r2",
+        "path": [
+          "homes-nw",
+          "square",
+          "council"
+        ],
+        "trips_per_day": 30
+      },
+      {
+        "id": "r3",
+        "path": [
+          "homes-se",
+          "square",
+          "clinic",
+          "council"
+        ],
+        "trips_per_day": 25
+      },
+      {
+        "id": "r4",
+        "path": [
+          "sheriff",
+          "homes-sw",
+          "square"
+        ],
+        "trips_per_day": 15
+      },
+      {
+        "id": "r5",
+        "path": [
+          "studio",
+          "shops",
+          "square"
+        ],
+        "trips_per_day": 10
+      }
+    ]
+  },
+  "metro": [
+    {
+      "id": "m1",
+      "name": "Metro 1",
+      "stations": [
+        "studio",
+        "nw",
+        "homes-nw",
+        "school",
+        "square"
+      ],
+      "interval_min": 10
+    },
+    {
+      "id": "m2",
+      "name": "Metro 2",
+      "stations": [
+        "homes-ne",
+        "ne",
+        "council",
+        "clinic",
+        "square"
+      ],
+      "interval_min": 10
+    },
+    {
+      "id": "m3",
+      "name": "Metro 3",
+      "stations": [
+        "homes-sw",
+        "sw",
+        "sheriff",
+        "homes-se",
+        "se",
+        "square"
+      ],
+      "interval_min": 15
+    }
+  ],
+  "buses": [
+    {
+      "id": "b1",
+      "name": "Bus 1",
+      "stops": [
+        "motel",
+        "school",
+        "square",
+        "shops"
+      ],
+      "interval_min": 20
+    },
+    {
+      "id": "b2",
+      "name": "Bus 2",
+      "stops": [
+        "homes-nw",
+        "shops",
+        "square",
+        "council"
+      ],
+      "interval_min": 20
+    },
+    {
+      "id": "b3",
+      "name": "Bus 3",
+      "stops": [
+        "studio",
+        "ne",
+        "clinic",
+        "council"
+      ],
+      "interval_min": 30
+    },
+    {
+      "id": "b4",
+      "name": "Bus 4",
+      "stops": [
+        "sheriff",
+        "homes-se",
+        "square",
+        "school"
+      ],
+      "interval_min": 30
+    }
+  ],
+  "population": {
+    "total": 2400,
+    "age_bands": {
+      "0-17": 480,
+      "18-64": 1440,
+      "65+": 480
+    },
+    "workplaces": {
+      "motel": 15,
+      "council": 12,
+      "studio": 20,
+      "shops": 30,
+      "school": 25,
+      "clinic": 18,
+      "sheriff": 10
+    },
+    "destinations": [
+      "square",
+      "shops",
+      "school",
+      "clinic",
+      "studio"
+    ],
+    "peak_hours": [
+      "07:30-09:00",
+      "17:00-18:30"
+    ]
+  },
+  "economy": {
+    "avg_income_cu": 0,
+    "tax_income_pct": 10,
+    "tax_lodging_pct": 5,
+    "motel_rooms": 15,
+    "motel_occupancy_pct": 70,
+    "rate_film_group_cu": 120,
+    "rate_other_guest_cu": 160,
+    "projection_30d_net_cu": 33075
+  },
+  "tv_schedule": [
+    {
+      "slot": "07:15",
+      "programme": "Morning bulletin"
+    },
+    {
+      "slot": "19:00",
+      "programme": "Evening bulletin (proposed)"
+    }
+  ],
+  "council_board": [
+    {
+      "date": "2026-12-21",
+      "notice": "Checklist go-through \u2014 10 items, one at a time"
+    },
+    {
+      "date": "2026-12-22",
+      "notice": "NATO Council meeting on the Sulina attacks; kept procedures into the urban model"
+    },
+    {
+      "date": "2026-12-24",
+      "notice": "Manual draft"
+    }
+  ],
+  "detour_rule": {
+    "max_minutes": 5,
+    "max_pct": 30,
+    "status": "PROPOSED \u2014 Melanie's proposal, not confirmed"
+  },
+  "tags": {
+    "population.total": "DEFAULT",
+    "economy.tax_income_pct": "DEFAULT",
+    "economy.tax_lodging_pct": "DEFAULT",
+    "economy.avg_income_cu": "UNKNOWN",
+    "vehicles.private_count": "DEFAULT",
+    "economy.motel_rooms": "CONFIRMED",
+    "economy.motel_occupancy_pct": "CONFIRMED",
+    "economy.rate_film_group_cu": "CONFIRMED",
+    "economy.rate_other_guest_cu": "CONFIRMED",
+    "economy.projection_30d_net_cu": "CONFIRMED (projection, simulator v0.1)",
+    "traffic_lights": "PROPOSED",
+    "cameras": "PROPOSED \u2014 positions to confirm",
+    "detour_rule": "PROPOSED",
+    "buildings": "PROPOSED except motel rooms/rates"
+  }
+}
