@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circadian Automata — Test Data</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 760px; margin: 2em auto; padding: 0 1em; color: #222; line-height: 1.55; }
+  h1 { font-size: 1.6em; }
+  h2 { font-size: 1.2em; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: .2em; }
+  .note { background: #fdf6e3; border-left: 4px solid #e0a458; padding: .6em .9em; }
+  table { border-collapse: collapse; margin: 1em 0; }
+  td, th { border: 1px solid #ccc; padding: .35em .7em; text-align: left; }
+  img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+  code { background: #f4f4f4; padding: 0 .25em; }
+  footer { margin-top: 2em; color: #666; font-size: .9em; }
+</style>
+</head>
+<body>
+<h1>Circadian Automata — Test Data</h1>
+<p><em>Our inhabitants as small automata in a circadian mini-world, after Conway's Game of Life. Test data for experimenting — v0 model, uncalibrated.</em></p>
+
+<div class="note">
+<strong>How to experiment:</strong> open the notebook, change the seed, the half-life, the contagion threshold or the festival hours, re-run it, and watch the day change. The benchmark comes later, against real counts from the cameras and the PWA log.
+</div>
+
+<h2>The model in one paragraph</h2>
+<p>100 inhabitants on a 10×10 grid. Each one is a finite-state machine with four states — HOME, WORK, LEISURE, SOCIAL. Transitions are guarded by three things: the circadian clock (the hour of day), the neighbours (Conway-style local field), and the strength of the current intention, which decays with a half-life of about 8 hours. On the evening of day 2 a festival in the square raises the SOCIAL payoff. One tick is one hour; the run is 48 hours; the seed is fixed (20261226), so every run replays exactly.</p>
+
+<h2>What the run says</h2>
+<table>
+<tr><th>Measure</th><th>Value</th></tr>
+<tr><td>HOME, mean 00:00–05:00</td><td>81 of 100</td></tr>
+<tr><td>WORK, mean 08:00–09:00</td><td>37 of 100</td></tr>
+<tr><td>SOCIAL, mean 18:00–21:00, day 1 (ordinary evening)</td><td>31 of 100</td></tr>
+<tr><td>SOCIAL, mean 18:00–21:00, day 2 (festival evening)</td><td>40 of 100</td></tr>
+<tr><td>Peak SOCIAL, any hour</td><td>69</td></tr>
+</table>
+
+<h2>Objectives over two days</h2>
+<img src="charts/shares-over-two-days.svg" alt="Shares of each objective over 48 hours">
+
+<h2>Where everybody is</h2>
+<img src="charts/grid-snapshots.svg" alt="Grid snapshots at five moments">
+<p>HOME blue, WORK amber, LEISURE green, SOCIAL rose.</p>
+
+<h2>The articles</h2>
+<p>Three articles with imaginary experts discussing real methods from our reference materials:</p>
+<ul>
+<li><a href="https://github.com/Prestronic/prestronic.github.io/blob/main/test-data/automata-series/articles/01-living-grid.md">01 — The Neighbourhood as a Living Grid</a> — Dr. Elena Vasilescu on Conway</li>
+<li><a href="https://github.com/Prestronic/prestronic.github.io/blob/main/test-data/automata-series/articles/02-small-automata-big-days.md">02 — Small Automata, Big Days</a> — Prof. Marcus Hale on state machines</li>
+<li><a href="https://github.com/Prestronic/prestronic.github.io/blob/main/test-data/automata-series/articles/03-why-intentions-fade.md">03 — Why Intentions Fade</a> — Dr. Ana-Maria Ionescu on emergence and incentives</li>
+</ul>
+
+<h2>The notebook and the data</h2>
+<ul>
+<li><a href="notebooks/circadian-automata.ipynb">circadian-automata.ipynb</a> — the executed notebook (7 code cells, no errors)</li>
+<li><a href="notebooks/build_circadian_automata.py">build_circadian_automata.py</a> — the script that builds and runs it</li>
+<li><a href="runs/2026-12-26-circadian-automata.json">runs/2026-12-26-circadian-automata.json</a> — the run log</li>
+<li><a href="charts/shares-over-two-days.svg">shares-over-two-days.svg</a> and <a href="charts/grid-snapshots.svg">grid-snapshots.svg</a> — the figures</li>
+</ul>
+
+<h2>Model notes — the grow-it test, applied twice</h2>
+<p>The first version failed its own test: with intentions that only changed when they faded, the morning commute never happened (WORK at 08:00 was 3 of 100) and the evening crowd swallowed the grid (SOCIAL peaked at 97). Two fixes: the clock now knocks every hour — each inhabitant re-evaluates against the time of day with probability 0.50 — and contagion was weakened (four SOCIAL neighbours to join, not three). The numbers above are the fixed version.</p>
+
+<footer>
+Test data, 26 December 2026. Yes, it is a state machine: a finite-state machine per inhabitant, a cellular automaton for the neighbourhood. Research journal entries 7 (Conway, 1970) and 8 (Schelling, 1971).
+</footer>
+</body>
+</html>

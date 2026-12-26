@@ -1,0 +1,10 @@
+{
+  "seed": 20261226,
+  "inhabitants": 100,
+  "hours": 48,
+  "mean SOCIAL 18:00-21:00 day 1 (no festival)": 31.2,
+  "mean SOCIAL 18:00-21:00 day 2 (festival)": 40.0,
+  "mean HOME 00:00-05:00": 81.2,
+  "mean WORK 08:00-09:00": 37.2,
+  "peak SOCIAL (any hour)": 69
+}
